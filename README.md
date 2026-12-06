@@ -207,11 +207,11 @@ ID, địa lý, giới tính, tình trạng hôn nhân và `loan_grade` không n
 | **LightGBM baseline** | Group imputation → categorical casting → 100 cây boosting | Đánh giá khả năng học phi tuyến và tương tác đặc trưng. |
 | **LightGBM tuned** | Cùng cách biểu diễn của baseline, tối ưu tham số và số vòng boosting | Cấu hình được chọn để xuất artifact. |
 
-Để giảm ảnh hưởng của mất cân bằng nhãn, LightGBM dùng `scale_pos_weight` để tăng trọng số của lớp dương trong hàm mục tiêu khi huấn luyện. Công thức là:
+Để giảm ảnh hưởng của mất cân bằng nhãn, LightGBM dùng `scale_pos_weight` để tăng trọng số của lớp dương trong hàm mục tiêu khi huấn luyện. Cấu hình được tính theo `scale_pos_weight = w`, với:
 
-$$
-\text{scale\_pos\_weight} = \frac{N_{\text{negative}}}{N_{\text{positive}}} = w
-$$
+```math
+w = \frac{N_{\text{negative}}}{N_{\text{positive}}}
+```
 
 - `N_negative`: số hồ sơ thuộc lớp đa số `loan_status = 0` (Non-default).
 - `N_positive`: số hồ sơ thuộc lớp thiểu số `loan_status = 1` (Default).
